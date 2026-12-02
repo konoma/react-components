@@ -33,7 +33,12 @@ async function app(): Promise<UserConfigExport> {
       },
       rolldownOptions: {
         // external: [...Object.keys(peerDependencies)],
-        external: ['react/jsx-runtime', '@emotion/react', '@emotion/styled', 'react-dom'],
+        external: [
+          'react/jsx-runtime',
+          '@emotion/react',
+          '@emotion/styled',
+          'react-dom',
+        ],
         output: {
           minify: false,
           globals: {

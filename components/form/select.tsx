@@ -105,7 +105,9 @@ export default function Select<DataType>({
       : null;
     key = defaultOption?.map(option => option.value.toString()).join('-') || name?.toString();
   } else {
-    defaultOption = defaultValue ? optionsInternal.find(option => option.value === defaultValue) : null;
+    defaultOption = defaultValue
+      ? optionsInternal.find(option => option.value === defaultValue)
+      : null;
     key = defaultOption?.value.toString() || name?.toString();
   }
   const Component = allowCustomValues ? CreatableSelect : ReactSelect;

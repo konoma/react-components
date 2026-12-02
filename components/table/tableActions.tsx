@@ -32,7 +32,10 @@ export default function TableActions({
   const { refs, floatingStyles, context } = useFloating({
     open: actionsVisible,
     onOpenChange: setActionsVisible,
-    middleware: [flip(), shift()],
+    middleware: [
+      flip(),
+      shift(),
+    ],
     placement: 'bottom-start',
     whileElementsMounted: autoUpdate,
   });

@@ -210,7 +210,9 @@ export default function PhoneInput<DataType>({
             }}
             onBlur={onBlur}
             onKeyDown={onKeyDown}
-            className={classesFull.concat(countryCode.value.length === 3 ? 'pl-11' : 'pl-13').join(' ')}
+            className={classesFull.concat(countryCode.value.length === 3
+              ? 'pl-11'
+              : 'pl-13').join(' ')}
             name={name as string}
           />
           <div className={wrapperLeftClasses}>{countryCode.value}</div>

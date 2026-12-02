@@ -108,7 +108,9 @@ export default function ColumnChooserEntry<DataType>({
       return { id, index };
     },
     collect: (monitor: { isDragging: () => boolean }) => ({
-      opacity: monitor.isDragging() ? 0.4 : 1,
+      opacity: monitor.isDragging()
+        ? 0.4
+        : 1,
     }),
   });
 
@@ -119,7 +121,12 @@ export default function ColumnChooserEntry<DataType>({
   drag(dragRef);
   return (
     <div
-      className={[entryClasses, visibleColumns.includes(id) ? visibleColumnClasses : hiddenColumnClasses].join(' ')}
+      className={[
+        entryClasses,
+        visibleColumns.includes(id)
+          ? visibleColumnClasses
+          : hiddenColumnClasses,
+      ].join(' ')}
       ref={previewRef}
       style={{ opacity }}
       data-handler-id={handlerId}

@@ -60,11 +60,22 @@ export default function Tabs<DataType>({
           onClick={() => {
             onClick(tab.id);
           }}
-          className={[tabBaseClasses, equalTabs(tab.id, active) ? tabActiveClasses : tabInactiveClasses].join(' ')}
+          className={[
+            tabBaseClasses,
+            equalTabs(tab.id, active)
+              ? tabActiveClasses
+              : tabInactiveClasses,
+          ].join(' ')}
         >
           <span>{tab.label}</span>
           {showCounts && (
-            <div className={[countBaseClasses, equalTabs(tab.id, active) ? countActiveClasses : countInactiveClasses].join(' ')}>
+            <div className={[
+              countBaseClasses,
+              equalTabs(tab.id, active)
+                ? countActiveClasses
+                : countInactiveClasses,
+            ].join(' ')}
+            >
               {tab.count}
             </div>
           )}

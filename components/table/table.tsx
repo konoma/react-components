@@ -54,24 +54,41 @@ const baseClasses = {
   columnsClasses: 'flex grow flex-row h-fit overflow-x-auto first:rounded-tl-krc-table last:rounded-tr-krc-table',
   auxColumnsClasses: 'flex flex-row h-fit overflow-x-auto border-l first:rounded-tl-krc-table last:rounded-tr-krc-table',
   noDataClasses: 'flex h-16 items-center justify-start pl-16 rounded-b-krc-table bg-white text-secondary-500 w-full text-sm',
-  rowClasses: () => 'group relative flex flex-row justify-between bg-white last:rounded-b-krc-table hover:bg-primary-100 h-fit',
-  subRowClasses: 'group relative flex flex-row justify-between bg-base-200 last:rounded-b-krc-table hover:bg-primary-100 h-fit',
-  rowWrapperClasses: 'bg-white first:grow group-hover:bg-primary-100 h-fit',
-  rowAuxWrapperClasses: 'bg-white group-hover:bg-primary-100 h-fit',
-  subRowWrapperClasses: 'bg-base-200 first:grow group-hover:bg-primary-100 h-fit',
-  subRowAuxWrapperClasses: 'bg-base-200 group-hover:bg-primary-100 h-fit',
+  rowClasses: () => 'group relative flex flex-row justify-between bg-white last:rounded-b-krc-table h-fit',
+  subRowClasses: 'group relative flex flex-row justify-between bg-base-200 last:rounded-b-krc-table h-fit',
+  rowWrapperClasses: 'bg-white first:grow h-fit',
+  rowAuxWrapperClasses: 'bg-white h-fit',
+  subRowWrapperClasses: 'bg-base-200 first:grow h-fit',
+  subRowAuxWrapperClasses: 'bg-base-200 h-fit',
+  rowHoverClasses: 'group-hover:bg-primary-100',
 };
 
 export default function Table<DataType extends { dragRef?: React.RefObject<HTMLDivElement>, index?: number }>({
+  onRowClick,
+  onRowDoubleClick,
   noDataClasses = baseClasses.noDataClasses,
   wrapperClasses = baseClasses.wrapperClasses,
   tableClasses = baseClasses.tableClasses,
-  rowClasses = baseClasses.rowClasses,
-  rowWrapperClasses = baseClasses.rowWrapperClasses,
-  rowAuxWrapperClasses = baseClasses.rowAuxWrapperClasses,
-  subRowClasses = baseClasses.subRowClasses,
-  subRowWrapperClasses = baseClasses.subRowWrapperClasses,
-  subRowAuxWrapperClasses = baseClasses.subRowAuxWrapperClasses,
+  isRowSelectable,
+  rowHoverClasses = baseClasses.rowHoverClasses,
+  rowClasses = () => `${baseClasses.rowClasses()} ${onRowClick || onRowDoubleClick
+    ? rowHoverClasses
+    : ''}`,
+  rowWrapperClasses = `${baseClasses.rowWrapperClasses} ${onRowClick || onRowDoubleClick
+    ? rowHoverClasses
+    : ''}`,
+  rowAuxWrapperClasses = `${baseClasses.rowAuxWrapperClasses} ${onRowClick || onRowDoubleClick
+    ? rowHoverClasses
+    : ''}`,
+  subRowClasses = `${baseClasses.subRowClasses} ${onRowClick || onRowDoubleClick
+    ? rowHoverClasses
+    : ''}`,
+  subRowWrapperClasses = `${baseClasses.subRowWrapperClasses} ${onRowClick || onRowDoubleClick
+    ? rowHoverClasses
+    : ''}`,
+  subRowAuxWrapperClasses = `${baseClasses.subRowAuxWrapperClasses} ${onRowClick || onRowDoubleClick
+    ? rowHoverClasses
+    : ''}`,
   headerClasses = baseClasses.headerClasses,
   paginationClasses,
   filterComponents,
@@ -113,18 +130,11 @@ export default function Table<DataType extends { dragRef?: React.RefObject<HTMLD
   sortingNeutralIconName,
   sortingNeutralIconPath,
   triggeredFilter,
-  isRowSelectable,
   setTriggeredFilter,
   onDragRow = () => {
 
   },
   onDropRow = () => {
-
-  },
-  onRowClick = () => {
-
-  },
-  onRowDoubleClick = () => {
 
   },
   onScroll = () => {
@@ -156,6 +166,7 @@ export default function Table<DataType extends { dragRef?: React.RefObject<HTMLD
   tableClasses?: string
   rowClasses?: ((data: DataType) => string)
   rowWrapperClasses?: string
+  rowHoverClasses?: string
   rowAuxWrapperClasses?: string
   subRowClasses?: string
   subRowWrapperClasses?: string
@@ -288,7 +299,12 @@ export default function Table<DataType extends { dragRef?: React.RefObject<HTMLD
         >
           {detailsRow && (
             <div className="sticky left-0 z-1">
-              <div className={[headerClasses, 'w-12', hasFilters ? 'h-24' : 'h-12'].join(' ')} />
+              <div className={[
+                headerClasses,
+                'w-12',
+                hasFilters ? 'h-24' : 'h-12',
+              ].join(' ')}
+              />
             </div>
           )}
           {!!currentColumns.length && currentColumns.map(column => (
@@ -303,7 +319,12 @@ export default function Table<DataType extends { dragRef?: React.RefObject<HTMLD
                 return (
                   column.sortKey
                   && onSort(
-                    { ...column, sorting: column.sorting ? ({ '+': '-', '-': undefined }[column.sorting] as '+' | '-' | undefined) : '+' },
+                    {
+                      ...column,
+                      sorting: column.sorting
+                        ? ({ '+': '-', '-': undefined }[column.sorting] as '+' | '-' | undefined)
+                        : '+',
+                    },
                   )
                 );
               }}
@@ -339,7 +360,11 @@ export default function Table<DataType extends { dragRef?: React.RefObject<HTMLD
                             }[column.sorting]
                           : sortingNeutralIconName || 'heroicons:chevron-up-down-16-solid'
                       }
-                      path={column.sorting ? (column.sorting === '+' ? sortingAscIconPath : sortingDescIconPath) : sortingNeutralIconPath}
+                      path={column.sorting
+                        ? (column.sorting === '+'
+                            ? sortingAscIconPath
+                            : sortingDescIconPath)
+                        : sortingNeutralIconPath}
                     />
                   </div>
                 )}
@@ -365,7 +390,10 @@ export default function Table<DataType extends { dragRef?: React.RefObject<HTMLD
                               const key = column.filterKey;
                               const value = (e.currentTarget as HTMLInputElement).value;
                               if (e) {
-                                await updateFilters({ ...filters, [key]: [value] }, key);
+                                await updateFilters({
+                                  ...filters,
+                                  [key]: [value],
+                                }, key);
                               } else {
                                 const newFilters = { ...filters };
                                 delete newFilters[key];
@@ -386,7 +414,9 @@ export default function Table<DataType extends { dragRef?: React.RefObject<HTMLD
                             }
                           }}
                           classes="h-10 relative"
-                          iconRightName={filters[column.filterKey] ? removeFilterIconName || 'heroicons:x-mark' : ''}
+                          iconRightName={filters[column.filterKey]
+                            ? removeFilterIconName || 'heroicons:x-mark'
+                            : ''}
                           iconRightPath={filters[column.filterKey] ? removeFilterIconPath : ''}
                         />
                       )}
@@ -433,9 +463,12 @@ export default function Table<DataType extends { dragRef?: React.RefObject<HTMLD
                       currentColumnsAux={currentColumnsAux}
                       cellRenderer={cellRenderer}
                       header={headerRef}
-                      onRowClick={onRowClick}
-                      onRowDoubleClick={onRowDoubleClick}
-                      rowClasses={[isRowSelectable && 'cursor-pointer', rowClasses(entry)].join(' ')}
+                      onRowClick={data => onRowClick?.(data)}
+                      onRowDoubleClick={data => onRowDoubleClick?.(data)}
+                      rowClasses={[
+                        isRowSelectable && 'cursor-pointer',
+                        rowClasses(entry),
+                      ].join(' ')}
                       rowWrapperClasses={rowWrapperClasses}
                       rowAuxWrapperClasses={rowAuxWrapperClasses}
                       subRowClasses={subRowClasses}
@@ -468,9 +501,12 @@ export default function Table<DataType extends { dragRef?: React.RefObject<HTMLD
                       currentColumnsAux={currentColumnsAux}
                       cellRenderer={cellRenderer}
                       header={headerRef}
-                      onRowClick={onRowClick}
-                      onRowDoubleClick={onRowDoubleClick}
-                      rowClasses={[isRowSelectable && 'cursor-pointer', rowClasses(entry)].join(' ')}
+                      onRowClick={data => onRowClick?.(data)}
+                      onRowDoubleClick={data => onRowDoubleClick?.(data)}
+                      rowClasses={[
+                        isRowSelectable && 'cursor-pointer',
+                        rowClasses(entry),
+                      ].join(' ')}
                       rowWrapperClasses={rowWrapperClasses}
                       rowAuxWrapperClasses={rowAuxWrapperClasses}
                       subRowClasses={subRowClasses}
@@ -639,7 +675,10 @@ function Row<DataType>({
           item.index = hoverIndex;
         },
       })
-    : [{ handlerId: null }, () => undefined];
+    : [
+        { handlerId: null },
+        () => undefined,
+      ];
 
   const [{ opacity }, drag, preview] = allowReorder
     // eslint-disable-next-line react/rules-of-hooks
@@ -658,10 +697,16 @@ function Row<DataType>({
           return { id: (entry as DataType & { index: number }).index, index };
         },
         collect: (monitor: { isDragging: () => boolean }) => ({
-          opacity: monitor.isDragging() ? 0.4 : 1,
+          opacity: monitor.isDragging()
+            ? 0.4
+            : 1,
         }),
       })
-    : [{ opacity: 1 }, () => undefined, () => undefined];
+    : [
+        { opacity: 1 },
+        () => undefined,
+        () => undefined,
+      ];
 
   if (allowReorder) {
     const dropResult = drop(previewRef);
@@ -673,11 +718,18 @@ function Row<DataType>({
   return (
     <div className="flex flex-col">
       <div
-        className={[rowClasses, detailsRow && detailsOpen ? 'shadow' : ''].join(' ')}
+        className={[
+          rowClasses,
+          detailsRow && detailsOpen
+            ? 'shadow'
+            : '',
+        ].join(' ')}
         onClick={() => onRowClick(entry)}
         onDoubleClick={() => onRowDoubleClick(entry)}
         ref={previewRef}
-        style={allowReorder ? { opacity } : {}}
+        style={allowReorder
+          ? { opacity }
+          : {}}
         data-handler-id={allowReorder ? handlerId : undefined}
         data-testid={`${name}-table-row`}
       >
@@ -694,7 +746,9 @@ function Row<DataType>({
                   }}
                 >
                   <Icon
-                    name={detailsOpen ? (detailsRowOpenIconName || 'heroicons:chevron-down') : (detailsRowCloseIconName || 'heroicons:chevron-right')}
+                    name={detailsOpen
+                      ? (detailsRowOpenIconName || 'heroicons:chevron-down')
+                      : (detailsRowCloseIconName || 'heroicons:chevron-right')}
                     className="h-5 w-5"
                     path={detailsOpen ? detailsRowOpenIconPath : detailsRowCloseIconPath}
                   />
@@ -711,7 +765,10 @@ function Row<DataType>({
                 minWidth: column.initialWidth,
                 maxWidth: column.grow ? undefined : column.initialWidth,
               }}
-              className={[rowWrapperClasses, column.grow ? 'grow' : ''].join(' ')}
+              className={[
+                rowWrapperClasses,
+                column.grow ? 'grow' : '',
+              ].join(' ')}
               title={(entry[column.id] as string) || ''}
             >
               {(dragRef && cellRenderer?.[column.id]?.({ ...entry, dragRef })) || (
@@ -730,7 +787,10 @@ function Row<DataType>({
                     minWidth: column.initialWidth,
                     maxWidth: column.grow ? undefined : column.initialWidth,
                   }}
-                  className={[rowAuxWrapperClasses, column.grow ? 'grow' : ''].join(' ')}
+                  className={[
+                    rowAuxWrapperClasses,
+                    column.grow ? 'grow' : '',
+                  ].join(' ')}
                   title={(entry[column.id] as string) || ''}
                 >
                   {cellRenderer?.[column.id]?.({ ...entry, dragRef }) || (

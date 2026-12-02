@@ -71,7 +71,9 @@ export default function Checkbox<DataType>({
         />
         <div className={classesFilled}>
           <Icon
-            name={indeterminate ? indeterminateIconName || 'heroicons:minus' : checkedIconName || 'heroicons:check-16-solid'}
+            name={indeterminate
+              ? indeterminateIconName || 'heroicons:minus'
+              : checkedIconName || 'heroicons:check-16-solid'}
             path={indeterminate ? indeterminateIconPath : checkedIconPath}
             className={iconClassesFilled}
           />

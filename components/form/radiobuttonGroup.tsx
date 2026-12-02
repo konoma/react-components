@@ -41,10 +41,22 @@ export default function RadioButtonGroup<DataType>({
         {' '}
         {required && '*'}
       </span>
-      <div className={['flex gap-5', arrangement === 'vertical' ? 'flex-col' : 'flex-row'].join(' ')}>
+      <div className={[
+        'flex gap-5',
+        arrangement === 'vertical'
+          ? 'flex-col'
+          : 'flex-row',
+      ].join(' ')}
+      >
         {options.map((option, i) => (
           <label key={option.value.toString()} className={labelWrapperClasses}>
-            <div className={[controlClasses, value?.toString() === option.value.toString() ? classesFilled : classesEmpty].join(' ')}>
+            <div className={[
+              controlClasses,
+              value?.toString() === option.value.toString()
+                ? classesFilled
+                : classesEmpty,
+            ].join(' ')}
+            >
               <div className={classes}></div>
               <input
                 className="appearance-none"

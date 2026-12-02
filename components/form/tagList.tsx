@@ -63,8 +63,12 @@ export default function TagList<DataType>({
             key={value.toString()}
             title={value.toString()}
             onClick={() => onChange(value)}
-            iconRightName={!disabled && allowDelete ? deleteIconName || 'heroicons:x-mark-16-solid' : undefined}
-            iconRightPath={!disabled && allowDelete ? deleteIconPath : undefined}
+            iconRightName={!disabled && allowDelete
+              ? deleteIconName || 'heroicons:x-mark-16-solid'
+              : undefined}
+            iconRightPath={!disabled && allowDelete
+              ? deleteIconPath
+              : undefined}
             data-testid={dataTestId}
           />
         ))}
