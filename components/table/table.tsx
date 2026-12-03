@@ -373,7 +373,6 @@ export default function Table<DataType extends { dragRef?: React.RefObject<HTMLD
               {hasFilters && (
                 <div
                   className="bg-krc-table-header text-secondary-500 min-h-10 w-full text-xs font-medium"
-                  key={Object.keys(filters).join('-')}
                   onClick={(e) => {
                     e.stopPropagation();
                   }}
@@ -734,7 +733,7 @@ function Row<DataType>({
         data-testid={`${name}-table-row`}
       >
         {detailsRow && (
-          <div className="sticky left-0 border-r flex flex-row items-center justify-center z-10">
+          <div className="sticky left-0 border-r flex flex-row items-center justify-center">
             <div className={['flex items-center justify-center w-12', rowWrapperClasses].join(' ')}>
               {detailsRow?.(entry) && (
                 <button
