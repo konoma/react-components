@@ -192,7 +192,7 @@ export default function PhoneInput<DataType>({
         <div className="relative flex grow flex-row">
           <IMaskInput
             {...props}
-            mask={masks[countryCode.label]}
+            mask={masks[countryCode.label] ?? '00000000000000000000'}
             radix="."
             unmask={true}
             data-testid={dataTestId}
