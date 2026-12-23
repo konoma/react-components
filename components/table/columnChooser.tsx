@@ -28,6 +28,8 @@ export default function ColumnChooser<DataType>({
   visibleColumnClasses = baseClasses.visibleColumnClasses,
   hiddenColumnClasses = baseClasses.hiddenColumnClasses,
   columnsLabel,
+  moveHandlerIconName,
+  moveHandlerIconPath,
   updateColumns,
   updateOrder,
   getFloatingProps,
@@ -43,6 +45,8 @@ export default function ColumnChooser<DataType>({
   hiddenColumnClasses?: string
   entryClasses?: string
   columnsLabel?: string
+  moveHandlerIconName?: string
+  moveHandlerIconPath?: string
   updateColumns: (column: TableColumn<DataType>) => void
   updateOrder: (columns: TableColumn<DataType>[]) => void
   getFloatingProps: () => Record<string, unknown>
@@ -109,6 +113,8 @@ export default function ColumnChooser<DataType>({
                       entryClasses={entryClasses}
                       visibleColumnClasses={visibleColumnClasses}
                       hiddenColumnClasses={hiddenColumnClasses}
+                      moveHandlerIconName={moveHandlerIconName}
+                      moveHandlerIconPath={moveHandlerIconPath}
                       onDragColumn={onDragColumn}
                       onDropColumn={onDropColumn}
                     />
