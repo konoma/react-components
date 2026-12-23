@@ -18,6 +18,8 @@ export default function ColumnChooserEntry<DataType>({
   entryClasses,
   visibleColumnClasses,
   hiddenColumnClasses,
+  moveHandlerIconName,
+  moveHandlerIconPath,
   updateColumns,
   onDragColumn,
   onDropColumn,
@@ -29,6 +31,8 @@ export default function ColumnChooserEntry<DataType>({
   visibleColumnClasses: string
   hiddenColumnClasses: string
   visibleColumns: (keyof DataType)[]
+  moveHandlerIconName?: string
+  moveHandlerIconPath?: string
   updateColumns: (id: keyof DataType) => void
   onDragColumn: (dragIndex: number, hoverIndex: number) => void
   onDropColumn: (dragIndex: number, hoverIndex: number) => void
@@ -134,7 +138,7 @@ export default function ColumnChooserEntry<DataType>({
     >
       <div>
         <div className="h-5 w-5 cursor-grab" ref={dragRef}>
-          <Icon name="heroicons:bars-3" className="h-5 w-5" />
+          <Icon name={moveHandlerIconName ?? 'heroicons:bars-3'} path={moveHandlerIconPath} className="h-5 w-5" />
         </div>
       </div>
       <span>
